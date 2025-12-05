@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站SEO分析工具</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-search"></i>
+                    网站SEO分析工具
+                </h1>
+                <p class="subtitle">专业的网站SEO分析工具，帮助您优化网站排名和用户体验</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="input-card">
+                    <div class="input-group">
+                        <i class="fas fa-link input-icon"></i>
+                        <input type="url" id="urlInput" placeholder="请输入要分析的网址 (例如: https://example.com)" class="url-input">
+                        <button id="analyzeBtn" class="btn btn-primary">
+                            <i class="fas fa-chart-line"></i>
+                            开始分析
+                        </button>
+                    </div>
+                    <div class="test-pages">
+                        <p class="test-pages-title">或选择测试页面：</p>
+                        <div class="test-page-buttons">
+                            <button class="test-page-btn" data-url="test-page-1.html">
+                                <i class="fas fa-check-circle"></i>
+                                测试页面1 - 优秀SEO
+                            </button>
+                            <button class="test-page-btn" data-url="test-page-2.html">
+                                <i class="fas fa-exclamation-circle"></i>
+                                测试页面2 - 需要改进
+                            </button>
+                            <button class="test-page-btn" data-url="test-page-3.html">
+                                <i class="fas fa-times-circle"></i>
+                                测试页面3 - 存在问题
+                            </button>
+                            <button class="test-page-btn" data-url="test-page-4.html">
+                                <i class="fas fa-star"></i>
+                                测试页面4 - 完美SEO
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2 class="results-title">
+                        <i class="fas fa-clipboard-check"></i>
+                        SEO分析报告
+                    </h2>
+                    <div class="overall-score">
+                        <div class="score-circle" id="scoreCircle">
+                            <svg class="score-svg" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="score-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-progress" id="scoreProgress" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                            </svg>
+                            <div class="score-text" id="scoreText">0</div>
+                        </div>
+                        <div class="score-info">
+                            <p class="score-label">综合SEO评分</p>
+                            <p class="score-description" id="scoreDescription">SEO分析完成</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-laptop-code"></i>
+                                技术SEO分析
+                            </h3>
+                        </div>
+                        <div class="card-body" id="technicalResults"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-file-alt"></i>
+                                页面内容分析
+                            </h3>
+                        </div>
+                        <div class="card-body" id="contentResults"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
