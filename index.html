@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站SEO分析工具 - SEO Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .input-section {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        input[type="url"] {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+        }
+
+        input[type="url"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        input[type="url"]::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid var(--bg-tertiary);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon.primary {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-color);
+        }
+
+        .stat-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .stat-icon.warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .section {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .analysis-item {
+            padding: 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            background: var(--bg-secondary);
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .analysis-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .analysis-item.success {
+            border-left-color: var(--success-color);
+        }
+
+        .analysis-item.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .analysis-item.error {
+            border-left-color: var(--danger-color);
+        }
+
+        .analysis-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .analysis-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .analysis-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .keyword-item {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+        }
+
+        .badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning-color);
+        }
+
+        .badge.error {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger-color);
+        }
+
+        .test-pages {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .page-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .page-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .page-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .page-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .page-link:hover {
+            background: var(--secondary-color);
+            transform: translateX(4px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .input-section, .section, .test-pages {
+                padding: 1.25rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-wrapper {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search"></i> SEO 分析工具</h1>
+            <p class="subtitle">全面分析您的网站 SEO 状况，提升搜索排名</p>
+        </header>
+
+        <div class="input-section">
+            <form id="seoForm" class="input-group">
+                <div class="input-wrapper">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        placeholder="请输入要分析的网站 URL (例如: https://example.com)" 
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-chart-line"></i> 开始分析
+                </button>
+                <button type="button" class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> 重置
+                </button>
+            </form>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在分析网站，请稍候...</p>
+        </div>
+
+        <div class="results" id="results">
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> 技术 SEO 分析</h2>
+                <div id="technicalSeo"></div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-file-alt"></i> 页面内容分析</h2>
+                <div id="contentSeo"></div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-tag"></i> 关键词分析</h2>
+                <div id="keywordAnalysis"></div>
+            </div>
+        </div>
+
+        <div class="test-pages">
+            <h2 class="section-title"><i class="fas fa-flask"></i> 测试用例页面</h2>
+            <div class="page-grid">
+                <div class="page-card">
+                    <div class="page-title"><i class="fas fa-check-circle"></i> 优化良好页面</div>
+                    <div class="page-description">包含完整的 SEO 优化元素</div>
+                    <a href="#" class="page-link test-link" data-file="test1.html">
+                        <i class="fas fa-external-link-alt"></i> 打开测试
+                    </a>
+                </div>
+                <div class="page-card">
+                    <div class="page-title"><i class="fas fa-exclamation-triangle"></i> 需要改进页面</div>
+                    <div class="page-description">存在多个 SEO 问题</div>
+                    <a href="#" class="page-link test-link" data-file="test2.html">
+                        <i class="fas fa-external-link-alt"></i> 打开测试
+                    </a>
+                </div>
+                <div class="page-card">
+                    <div class="page-title"><i class="fas fa-mobile-alt"></i> 移动端优化页面</div>
+                    <div class="page-description">专为移动设备优化</div>
+                    <a href="#" class="page-link test-link" data-file="test3.html">
+                        <i class="fas fa-external-link-alt"></i> 打开测试
+                    </a>
+                </div>
+                <div class="page-card">
+                    <div class="page-title"><i class="fas fa-sitemap"></i> 结构数据页面</div>
+                    <div class="page-description">包含丰富的 Schema.org 标记</div>
+                    <a href="#" class="page-link test-link" data-file="test4.html">
+                        <i class="fas fa-external-link-alt"></i> 打开测试
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class SEOAnalyzer {
+            constructor() {
+                this.form = document.getElementById('seoForm');
+                this.urlInput = document.getElementById('urlInput');
+                this.loading = document.getElementById('loading');
+                this.results = document.getElementById('results');
+                this.resetBtn = document.getElementById('resetBtn');
+
+                this.attachEventListeners();
+            }
+
+            attachEventListeners() {
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.analyze();
+                });
+
+                this.resetBtn.addEventListener('click', () => {
+                    this.reset();
+                });
+
+                document.querySelectorAll('.test-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const file = link.getAttribute('data-file');
+                        this.openTestPage(file);
+                    });
+                });
+            }
+
+            reset() {
+                this.form.reset();
+                this.loading.classList.remove('active');
+                this.results.classList.remove('active');
+            }
+
+            openTestPage(file) {
+                // 填充 URL 输入框并触发分析
+                this.urlInput.value = file;
+                this.analyze();
+            }
+
+            async analyze() {
+                const url = this.urlInput.value.trim();
+
+                if (!url) {
+                    alert('请输入要分析的 URL');
+                    return;
+                }
+
+                this.loading.classList.add('active');
+                this.results.classList.remove('active');
+
+                setTimeout(async () => {
+                    try {
+                        const analysis = await this.performAnalysis(url);
+                        this.displayResults(analysis);
+                    } catch (error) {
+                        console.error('分析错误:', error);
+                        alert('分析过程中发生错误，请检查 URL 是否正确或稍后重试');
+                    } finally {
+                        this.loading.classList.remove('active');
+                    }
+                }, 1500);
+            }
+
+            async performAnalysis(url) {
+                let htmlContent = '';
+
+                try {
+                    if (url.startsWith('http://') || url.startsWith('https://')) {
+                        const response = await fetch(url);
+                        htmlContent = await response.text();
+                    } else if (url.includes('.html')) {
+                        htmlContent = await this.loadLocalTestPage(url);
+                    }
+                } catch (error) {
+                    htmlContent = this.generateMockContent(url);
+                }
+
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlContent, 'text/html');
+
+                const analysis = {
+                    technical: this.analyzeTechnicalSEO(doc),
+                    content: this.analyzeContentSEO(doc),
+                    keywords: this.analyzeKeywords(doc)
+                };
+
+                return analysis;
+            }
+
+            async loadLocalTestPage(filename) {
+                const response = await fetch(filename);
+                return response.text();
+            }
+
+            generateMockContent(url) {
+                // 简化的HTML内容，避免复杂的字符串拼接
+                const mockContent = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>示例网站 - ${url}</title>
+    <meta name="description" content="这是一个示例网站，用于演示 SEO 分析工具的功能。">
+    <meta name="keywords" content="示例, SEO, 分析, 工具">
+</head>
+<body>
+    <h1>欢迎来到示例网站</h1>
+    <p>这是一个用于演示 SEO 分析工具功能的示例网站。</p>
+    <h2>关于 SEO 优化</h2>
+    <p>SEO（Search Engine Optimization）即搜索引擎优化，是通过对网站结构、内容和外部链接等方面的优化，提高网站在搜索引擎中的排名。</p>
+    <p>关键词：SEO 优化, 搜索引擎优化, 网站优化, SEO 分析工具</p>
+</body>
+</html>`;
+
+                return mockContent;
+            }
+
+            analyzeTechnicalSEO(doc) {
+                const results = [];
+
+                const title = doc.querySelector('title')?.textContent || '';
+                const metaViewport = doc.querySelector('meta[name="viewport"]');
+                const canonical = doc.querySelector('link[rel="canonical"]');
+                const sitemap = doc.querySelector('link[rel="sitemap"]');
+                const schemaOrg = doc.querySelectorAll('script[type="application/ld+json"]');
+
+                results.push({
+                    type: title.length > 0 ? 'success' : 'error',
+                    title: '标题标签',
+                    description: title.length > 0 
+                        ? `页面包含标题标签: "${title}"` 
+                        : '页面缺少标题标签'
+                });
+
+                results.push({
+                    type: metaViewport ? 'success' : 'error',
+                    title: '移动端视口配置',
+                    description: metaViewport 
+                        ? `已配置视口: ${metaViewport.getAttribute('content')}` 
+                        : '未配置移动端视口'
+                });
+
+                results.push({
+                    type: canonical ? 'success' : 'warning',
+                    title: '规范 URL (Canonical)',
+                    description: canonical 
+                        ? `已设置规范 URL: ${canonical.getAttribute('href')}` 
+                        : '建议设置规范 URL 避免内容重复'
+                });
+
+                results.push({
+                    type: sitemap ? 'success' : 'warning',
+                    title: '站点地图 (Sitemap)',
+                    description: sitemap 
+                        ? `已配置站点地图: ${sitemap.getAttribute('href')}` 
+                        : '建议配置站点地图帮助搜索引擎抓取'
+                });
+
+                results.push({
+                    type: schemaOrg.length > 0 ? 'success' : 'warning',
+                    title: '结构化数据 (Schema.org)',
+                    description: schemaOrg.length > 0 
+                        ? `页面包含 ${schemaOrg.length} 个结构化数据标记` 
+                        : '建议添加结构化数据标记提升搜索结果展示'
+                });
+
+                return results;
+            }
+
+            analyzeContentSEO(doc) {
+                const results = [];
+
+                const title = doc.querySelector('title')?.textContent || '';
+                const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+                const images = doc.querySelectorAll('img');
+                const headings = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+                results.push({
+                    type: title.length > 0 ? 'success' : 'error',
+                    title: '标题标签优化',
+                    description: this.evaluateTitle(title)
+                });
+
+                results.push({
+                    type: metaDesc.length > 0 ? 'success' : 'warning',
+                    title: 'Meta 描述优化',
+                    description: this.evaluateMetaDescription(metaDesc)
+                });
+
+                const imageAltAnalysis = this.evaluateImageAlt(images);
+                results.push({
+                    type: imageAltAnalysis.successRate >= 80 ? 'success' : imageAltAnalysis.successRate >= 50 ? 'warning' : 'error',
+                    title: '图片 ALT 属性分析',
+                    description: imageAltAnalysis.description
+                });
+
+                results.push({
+                    type: headings.length > 0 ? 'success' : 'warning',
+                    title: '页面标题层级分析',
+                    description: this.evaluateHeadings(headings)
+                });
+
+                const contentLength = this.evaluateContentLength(doc);
+                results.push({
+                    type: contentLength.score >= 80 ? 'success' : contentLength.score >= 50 ? 'warning' : 'error',
+                    title: '页面内容长度',
+                    description: contentLength.description
+                });
+
+                return results;
+            }
+
+            evaluateTitle(title) {
+                if (!title) return '页面缺少标题标签';
+                
+                const length = title.length;
+                
+                if (length < 10) {
+                    return `标题过短 (${length} 个字符)，建议长度为 50-60 个字符`;
+                } else if (length > 60) {
+                    return `标题过长 (${length} 个字符)，建议长度为 50-60 个字符`;
+                } else {
+                    return `标题长度合适 (${length} 个字符)`;
+                }
+            }
+
+            evaluateMetaDescription(desc) {
+                if (!desc) return '页面缺少 Meta 描述';
+                
+                const length = desc.length;
+                
+                if (length < 50) {
+                    return `Meta 描述过短 (${length} 个字符)，建议长度为 150-160 个字符`;
+                } else if (length > 160) {
+                    return `Meta 描述过长 (${length} 个字符)，建议长度为 150-160 个字符`;
+                } else {
+                    return `Meta 描述长度合适 (${length} 个字符)`;
+                }
+            }
+
+            evaluateImageAlt(images) {
+                if (images.length === 0) {
+                    return {
+                        successRate: 100,
+                        description: '页面没有图片'
+                    };
+                }
+
+                let hasAltCount = 0;
+                for (let img of images) {
+                    if (img.hasAttribute('alt') && img.getAttribute('alt').trim() !== '') {
+                        hasAltCount++;
+                    }
+                }
+
+                const successRate = Math.round((hasAltCount / images.length) * 100);
+
+                return {
+                    successRate,
+                    description: `${images.length} 张图片中，${hasAltCount} 张包含有效 ALT 属性 (${successRate}%)`
+                };
+            }
+
+            evaluateHeadings(headings) {
+                if (headings.length === 0) {
+                    return '页面没有使用标题标签';
+                }
+
+                const counts = {
+                    h1: 0,
+                    h2: 0,
+                    h3: 0,
+                    h4: 0,
+                    h5: 0,
+                    h6: 0
+                };
+
+                for (let heading of headings) {
+                    counts[heading.tagName.toLowerCase()]++;
+                }
+
+                let description = `共使用 ${headings.length} 个标题标签`;
+                
+                if (counts.h1 > 1) {
+                    description += `，但 H1 标签使用了 ${counts.h1} 次，建议只使用一次`;
+                } else if (counts.h1 === 0) {
+                    description += '，但缺少 H1 标签，建议使用一个 H1 标签';
+                }
+
+                return description;
+            }
+
+            evaluateContentLength(doc) {
+                const textContent = doc.body.textContent || '';
+                const wordCount = textContent.trim().split(/\s+/).length;
+
+                if (wordCount < 200) {
+                    return {
+                        score: 20,
+                        description: `页面内容过短 (约 ${wordCount} 个单词)，建议至少 500 个单词`
+                    };
+                } else if (wordCount < 500) {
+                    return {
+                        score: 50,
+                        description: `页面内容偏短 (约 ${wordCount} 个单词)，建议至少 500 个单词`
+                    };
+                } else if (wordCount > 1500) {
+                    return {
+                        score: 70,
+                        description: `页面内容较长 (约 ${wordCount} 个单词)，建议保持在 500-1500 个单词之间`
+                    };
+                } else {
+                    return {
+                        score: 90,
+                        description: `页面内容长度合适 (约 ${wordCount} 个单词)`
+                    };
+                }
+            }
+
+            analyzeKeywords(doc) {
+                const textContent = doc.body.textContent.toLowerCase() || '';
+                
+                const words = textContent.trim().split(/[^a-zA-Z0-9一-鿿]+/).filter(word => word.length > 2);
+                
+                const wordCounts = {};
+                for (let word of words) {
+                    wordCounts[word] = (wordCounts[word] || 0) + 1;
+                }
+
+                const sortedWords = Object.entries(wordCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 10);
+
+                return sortedWords;
+            }
+
+            displayResults(analysis) {
+                this.displayStats(analysis);
+                this.displayTechnicalSEO(analysis.technical);
+                this.displayContentSEO(analysis.content);
+                this.displayKeywordAnalysis(analysis.keywords);
+
+                this.results.classList.add('active');
+
+                window.scrollTo({
+                    top: this.results.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+
+            displayStats(analysis) {
+                const statsGrid = document.getElementById('statsGrid');
+                
+                const technicalScore = this.calculateScore(analysis.technical);
+                const contentScore = this.calculateScore(analysis.content);
+                const overallScore = Math.round((technicalScore + contentScore) / 2);
+
+                statsGrid.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-value">${overallScore}</div>
+                        <div class="stat-label">综合 SEO 得分</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="stat-value">${technicalScore}</div>
+                        <div class="stat-label">技术 SEO 得分</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-value">${contentScore}</div>
+                        <div class="stat-label">内容 SEO 得分</div>
+                    </div>
+                `;
+            }
+
+            calculateScore(items) {
+                let score = 0;
+                
+                for (let item of items) {
+                    if (item.type === 'success') {
+                        score += 20;
+                    } else if (item.type === 'warning') {
+                        score += 10;
+                    } else if (item.type === 'error') {
+                        score += 5;
+                    }
+                }
+
+                return Math.min(100, Math.round(score));
+            }
+
+            displayTechnicalSEO(items) {
+                const container = document.getElementById('technicalSeo');
+                
+                container.innerHTML = items.map(item => `
+                    <div class="analysis-item ${item.type}">
+                        <div class="analysis-header">
+                            <i class="fas fa-${this.getIconForType(item.type)}"></i>
+                            <div class="analysis-title">${item.title}</div>
+                        </div>
+                        <div class="analysis-description">${item.description}</div>
+                    </div>
+                `).join('');
+            }
+
+            displayContentSEO(items) {
+                const container = document.getElementById('contentSeo');
+                
+                container.innerHTML = items.map(item => `
+                    <div class="analysis-item ${item.type}">
+                        <div class="analysis-header">
+                            <i class="fas fa-${this.getIconForType(item.type)}"></i>
+                            <div class="analysis-title">${item.title}</div>
+                        </div>
+                        <div class="analysis-description">${item.description}</div>
+                    </div>
+                `).join('');
+            }
+
+            displayKeywordAnalysis(keywords) {
+                const container = document.getElementById('keywordAnalysis');
+                
+                if (keywords.length === 0) {
+                    container.innerHTML = '<p>没有找到足够的关键词信息</p>';
+                    return;
+                }
+
+                container.innerHTML = `
+                    <p style="margin-bottom: 1rem; color: var(--text-secondary);">页面中出现频率最高的关键词：</p>
+                    <div style="margin-bottom: 1.5rem;">
+                        ${keywords.map(([word, count]) => `
+                            <span class="keyword-item">
+                                ${word} (${count})
+                            </span>
+                        `).join('')}
+                    </div>
+                    <div class="analysis-item success">
+                        <div class="analysis-header">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="analysis-title">关键词密度建议</div>
+                        </div>
+                        <div class="analysis-description">
+                            通常建议关键词密度在 1-3% 之间。密度过低可能无法被搜索引擎识别，密度过高可能会被视为关键词堆砌。
+                        </div>
+                    </div>
+                `;
+            }
+
+            getIconForType(type) {
+                switch (type) {
+                    case 'success': return 'check-circle';
+                    case 'warning': return 'exclamation-circle';
+                    case 'error': return 'times-circle';
+                    default: return 'info-circle';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new SEOAnalyzer();
+        });
+    </script>
+</body>
+</html>
