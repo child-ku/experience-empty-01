@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>移动端友好页面 - 响应式设计示例</title>
+    <meta name="description" content="这是一个移动端友好的示例页面，采用响应式设计，确保在各种设备上都有良好的显示效果。">
+    <meta name="keywords" content="移动端友好, 响应式设计, 移动SEO, 自适应布局">
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "移动端友好页面",
+        "description": "响应式设计示例页面，适配各种移动设备",
+        "url": "https://example.com/test3.html",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": true,
+        "mainContentOfPage": {
+            "@type": "WebPageElement",
+            "isAccessibleForFree": true
+        }
+    }
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #8b5cf6);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        h2 {
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            color: var(--text-secondary);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .mobile-test {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .mobile-test h3 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 1rem;
+        }
+        
+        .responsive-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+        
+        footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .header-content {
+                padding: 0 15px;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 1.5rem 0;
+            }
+            
+            .card {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>📱 移动端友好页面</h1>
+            <p class="subtitle">响应式设计示例，完美适配各种设备</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>什么是移动端友好设计？</h2>
+            <p>
+                移动端友好设计是指网站能够在各种移动设备上提供良好的用户体验，包括智能手机、平板电脑等。
+                这是现代SEO的重要组成部分，搜索引擎会优先排名移动端友好的网站。
+            </p>
+            <p>
+                本页面采用响应式设计，能够根据设备屏幕尺寸自动调整布局和内容大小，确保在任何设备上都有最佳的显示效果。
+            </p>
+        </div>
+
+        <div class="mobile-test">
+            <h3>✅ 移动端友好特性检测</h3>
+            <p style="color: rgba(255,255,255,0.9); margin: 1rem 0;">
+                本页面已优化以下移动端友好特性：
+            </p>
+            <ul style="text-align: left; max-width: 600px; margin: 0 auto; color: rgba(255,255,255,0.9);">
+                <li>• 正确的viewport设置</li>
+                <li>• 响应式布局</li>
+                <li>• 触摸友好的交互元素</li>
+                <li>• 优化的图片加载</li>
+                <li>• 合适的字体大小</li>
+                <li>• 无水平滚动</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>响应式设计的核心特性</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📐</div>
+                    <h3>自适应布局</h3>
+                    <p>使用CSS Grid和Flexbox，根据屏幕尺寸自动调整布局</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔤</div>
+                    <h3>响应式字体</h3>
+                    <p>使用clamp()函数，确保字体在任何设备上都清晰可读</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>优化图片</h3>
+                    <p>使用srcset和适当的图片尺寸，提升加载速度</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👆</div>
+                    <h3>触摸友好</h3>
+                    <p>足够的点击区域和合理的交互设计</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>快速加载</h3>
+                    <p>优化的代码和资源，提升移动端加载速度</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>视觉一致</h3>
+                    <p>在所有设备上保持一致的品牌形象和用户体验</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>响应式图片画廊</h2>
+            <p>以下图片画廊会根据屏幕尺寸自动调整布局：</p>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/3b82f6/ffffff?text=Mobile+Friendly" alt="移动端友好设计示例图片1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/10b981/ffffff?text=Responsive" alt="响应式设计示例图片2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/f59e0b/ffffff?text=Design" alt="移动端设计示例图片3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/ef4444/ffffff?text=SEO" alt="移动SEO示例图片4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/8b5cf6/ffffff?text=Optimization" alt="移动端优化示例图片5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x225/06b6d4/ffffff?text=Performance" alt="移动端性能示例图片6">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>响应式表格示例</h2>
+            <p>以下表格在小屏幕上会自动显示水平滚动条：</p>
+            
+            <div class="responsive-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>设备类型</th>
+                            <th>屏幕尺寸</th>
+                            <th>优化策略</th>
+                            <th>加载时间目标</th>
+                            <th>用户体验重点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>智能手机</td>
+                            <td>320px - 767px</td>
+                            <td>单列布局，触摸优化</td>
+                            <td>&lt; 2秒</td>
+                            <td>简洁、快速、易用</td>
+                        </tr>
+                        <tr>
+                            <td>平板电脑</td>
+                            <td>768px - 1023px</td>
+                            <td>多列布局，平衡体验</td>
+                            <td>&lt; 3秒</td>
+                            <td>内容丰富、操作便捷</td>
+                        </tr>
+                        <tr>
+                            <td>桌面电脑</td>
+                            <td>&gt; 1024px</td>
+                            <td>多列布局，功能完整</td>
+                            <td>&lt; 4秒</td>
+                            <td>信息丰富、视觉美观</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>移动端SEO的重要性</h2>
+            <p>
+                随着移动互联网的普及，越来越多的用户通过移动设备访问网站。搜索引擎已经开始采用移动优先索引，
+                这意味着搜索引擎会优先使用网站的移动版本来评估和排名。
+            </p>
+            <p>
+                一个移动端友好的网站不仅能提升搜索引擎排名，还能显著改善用户体验，提高转化率。
+                本页面展示了移动端友好设计的最佳实践，包括响应式布局、优化的图片、合适的字体大小等。
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 移动端友好设计示例. 本页面采用响应式设计，完美适配各种设备。</p>
+            <p style="margin-top: 1rem; opacity: 0.8;">
+                测试不同设备尺寸，查看页面如何自动适配！
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
