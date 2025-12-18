@@ -1,0 +1,22 @@
+{
+  "name": "data-report-platform",
+  "version": "1.0.0",
+  "description": "可视化数据报表生成平台",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "element-plus": "^2.3.8",
+    "echarts": "^5.4.3",
+    "xlsx": "^0.18.5",
+    "mysql2": "^3.6.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9"
+  }
+}
