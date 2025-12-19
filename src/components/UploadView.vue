@@ -14,6 +14,8 @@
           :auto-upload="false"
           :show-file-list="false"
           :on-change="handleFileChange"
+          :directory="true"
+          multiple
         >
           <el-icon class="el-icon--upload"><UploadFilled /></el-icon>
           <div class="el-upload__text">
@@ -21,7 +23,7 @@
           </div>
           <template #tip>
             <div class="el-upload__tip text-center">
-              支持 JavaScript/TypeScript 和 Java 项目
+              支持 JavaScript/TypeScript 和 Java 项目，可选择整个文件夹
             </div>
           </template>
         </el-upload>
@@ -59,8 +61,12 @@ const selectedFiles = ref([])
 const store = useAnalysisStore()
 
 const handleFileChange = (file) => {
-  selectedFiles.value = file.raw ? [file.raw] : []
-  ElMessage.success('文件已选择')
+  if (file.raw) {
+    selectedFiles.value = [file.raw]
+  } else if (file.files && file.files.length > 0) {
+    selectedFiles.value = Array.from(file.files)
+  }
+  ElMessage.success(`已选择 ${selectedFiles.value.length} 个文件`)
 }
 
 const startAnalysis = () => {
@@ -68,7 +74,16 @@ const startAnalysis = () => {
     ElMessage.warning('请先选择文件')
     return
   }
-  store.setFiles(selectedFiles.value)
+  
+  // 确保所有项都是 Blob 对象
+  const validFiles = selectedFiles.value.filter(file => file instanceof Blob)
+  
+  if (validFiles.length !== selectedFiles.value.length) {
+    ElMessage.error('发现无效文件，请重新选择')
+    return
+  }
+  
+  store.setFiles(validFiles)
   store.analyzeProject()
   ElMessage.success('分析开始')
 }
