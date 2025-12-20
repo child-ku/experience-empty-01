@@ -1,0 +1,19 @@
+{
+  "name": "smart-bookmark-manager",
+  "version": "1.0.0",
+  "description": "智能书签管理工具 - 完全在浏览器端运行",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.3.4",
+    "ant-design-vue": "^4.0.0",
+    "@ant-design/icons-vue": "^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.3.4",
+    "vite": "^4.4.9"
+  }
+}
