@@ -1,0 +1,33 @@
+{
+  "name": "before-experience-empty-01",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/child-ku/experience-empty-01.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/child-ku/experience-empty-01/issues"
+  },
+  "homepage": "https://github.com/child-ku/experience-empty-01#readme",
+  "dependencies": {
+    "vite": "^7.3.0",
+    "vue": "^3.5.26",
+    "vue-d3-network": "^0.1.28"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.3",
+    "eslint": "^9.39.2",
+    "prettier": "^3.7.4"
+  }
+}
